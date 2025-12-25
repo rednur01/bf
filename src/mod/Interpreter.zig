@@ -20,6 +20,7 @@ pub fn eval(self: *Interpreter, ast_nodes: []Parser.AST_Node) void {
             .ChangeMemory => self.tape[self.pointer] += node.val,
             .Output => std.debug.print("{c}", .{@as(u8, @intCast(self.tape[self.pointer]))}),
             .Loop => {
+                // TODO: Remove the null check once semantic analysis is ready
                 if (node.children == null) {
                     @branchHint(.cold);
                     continue;

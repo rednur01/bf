@@ -20,6 +20,11 @@ pub fn main() !void {
     const stat = try file.stat(io);
     const file_size = stat.size;
 
+    // FIXME: Feels a bit strange to instantiate the reader with
+    // a buffer but then needing an allocator to read
+    // What's the correct pattern in 0.16?
+    // Docs seem to say readSliceAll()
+
     var file_buffer: [1024 * 4]u8 = undefined;
     var file_reader = file.reader(io, &file_buffer);
 
@@ -32,6 +37,8 @@ pub fn main() !void {
 
     var parser: Parser = .init;
     const ast = try parser.parse(allocator, tokens);
+
+    // TODO: Semantic analysis
 
     var interpreter: Interpreter = .{};
     interpreter.eval(ast);
